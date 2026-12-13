@@ -1,0 +1,45 @@
+{% extends "applications/base.html" %}
+
+{% block title %}All Applications{% endblock %}
+
+{% block content %}
+    <h1>All Applications</h1>
+
+    <form method="get" class="filter">
+        <select name="status" onchange="this.form.submit()">
+            <option value="">All statuses</option>
+            {% for value, label in statuses %}
+                <option value="{{ value }}" {% if value == current_status %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Company</th>
+                <th>Job Title</th>
+                <th>City</th>
+                <th>Applied</th>
+                <th>Status</th>
+                <th>Notes</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+                <tr>
+                    <td>{{ app.company.name }}</td>
+                    <td>{{ app.job_title }}</td>
+                    <td>{{ app.company.city }}</td>
+                    <td>{{ app.applied_date }}</td>
+                    <td>{{ app.get_status_display }}</td>
+                    <td>{{ app.notes|truncatechars:40 }}</td>
+                    <td><a href="{% url 'applications:application_update' app.pk %}">Edit</a></td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="7">No applications yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Job Tracker{% endblock %}</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #222;
+        }
+        nav {
+            background: #2c3e50;
+            padding: 12px 24px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+        main {
+            max-width: 1000px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+        .message {
+            background: #dff0d8;
+            padding: 10px;
+            margin-bottom: 16px;
+            border-radius: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #ecf0f1;
+        }
+        .filter {
+            margin-bottom: 12px;
+        }
+        .app-form {
+            background: white;
+            padding: 20px;
+            max-width: 500px;
+        }
+        .app-form input,
+        .app-form select,
+        .app-form textarea {
+            width: 100%;
+            padding: 6px;
+            box-sizing: border-box;
+        }
+        .app-form button {
+            padding: 8px 20px;
+            margin-right: 12px;
+        }
+        .cards {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .card {
+            flex: 1;
+            background: white;
+            padding: 16px;
+            text-align: center;
+            color: #666;
+        }
+        .card span {
+            display: block;
+            font-size: 28px;
+            font-weight: bold;
+            color: #222;
+        }
+        .charts {
+            display: flex;
+            gap: 16px;
+        }
+        .chart-box {
+            flex: 1;
+            background: white;
+            padding: 16px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'applications:dashboard' %}">Dashboard</a>
+        <a href="{% url 'applications:application_list' %}">All Applications</a>
+        <a href="{% url 'applications:application_create' %}">Add Application</a>
+        <a href="/admin/">Admin</a>
+        <a href="{% url 'applications:export_xlsx' %}">Export</a>
+    </nav>
+
+    <main>
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

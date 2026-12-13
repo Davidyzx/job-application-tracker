@@ -1,0 +1,58 @@
+{% extends "applications/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h1>Dashboard</h1>
+
+    <div class="cards">
+        <div class="card"><span>{{ total }}</span>Total</div>
+        <div class="card"><span>{{ in_progress }}</span>In Progress</div>
+        <div class="card"><span>{{ offers }}</span>Offers</div>
+        <div class="card"><span>{{ rejected }}</span>Rejected</div>
+    </div>
+
+    <div class="charts">
+        <div class="chart-box">
+            <h3>By Status</h3>
+            <canvas id="statusChart"></canvas>
+        </div>
+        <div class="chart-box">
+            <h3>By Week</h3>
+            <canvas id="weekChart"></canvas>
+        </div>
+    </div>
+
+    {{ chart_data|json_script:"chart-data" }}
+{% endblock %}
+
+{% block extra_js %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const data = JSON.parse(document.getElementById("chart-data").textContent);
+
+        new Chart(document.getElementById("statusChart"), {
+            type: "bar",
+            data: {
+                labels: data.status_labels,
+                datasets: [{ data: data.status_counts, backgroundColor: "#3b6ea5" }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+            }
+        });
+
+        new Chart(document.getElementById("weekChart"), {
+            type: "line",
+            data: {
+                labels: data.week_labels,
+                datasets: [{ data: data.week_counts, borderColor: "#3b6ea5", tension: 0.2 }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+            }
+        });
+    </script>
+{% endblock %}

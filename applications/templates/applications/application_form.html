@@ -1,0 +1,14 @@
+{% extends "applications/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
+
+    <form method="post" class="app-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+        <a href="{% url 'applications:application_list' %}">Cancel</a>
+    </form>
+{% endblock %}
