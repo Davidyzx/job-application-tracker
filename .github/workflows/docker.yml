@@ -1,0 +1,20 @@
+name: Docker build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t job-application-tracker .
+
+      - name: Run tests
+        run: docker run --rm job-application-tracker python -m pytest -v
