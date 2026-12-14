@@ -12,7 +12,7 @@ I applied to a lot of jobs this year and tracked part of them in a spreadsheet. 
 - Runs in Docker
 
 ## Data model
-
+![Entity Relationship Diagram](erd.png)
 - **Company**: name, city, website
 - **JobApplication**: company (foreign key), job title, applied date, status, notes
 
